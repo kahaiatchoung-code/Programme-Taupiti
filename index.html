@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Programme Famille — 27 & 28 mai 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sand: #f5f0e8;
+      --warm: #e8dfd0;
+      --teal: #2d7a6e;
+      --teal-light: #3d9e8f;
+      --teal-pale: #e0f0ed;
+      --brown: #5c3d2e;
+      --text: #2e2a25;
+      --muted: #8a7e72;
+      --alert: #c0392b;
+      --alert-bg: #fdf0ee;
+      --question-bg: #fff8e8;
+      --question-border: #e2b96a;
+    }
+
+    body {
+      background-color: var(--sand);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--brown);
+      line-height: 1.3;
+    }
+
+    header p {
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .day-block {
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .day-block:nth-child(2) { animation-delay: 0.1s; }
+    .day-block:nth-child(3) { animation-delay: 0.2s; }
+
+    .day-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .day-label h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .day-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--warm);
+    }
+
+    .etape {
+      background: white;
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 0.9rem;
+      border-left: 4px solid var(--teal-light);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: box-shadow 0.2s;
+    }
+
+    .etape:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border: 2px solid var(--teal-light);
+      border-radius: 6px;
+      margin-top: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .checkbox.checked {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .etape-content { flex: 1; }
+
+    .etape-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.97rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .etape-num {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--teal);
+      background: var(--teal-pale);
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .heure {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--warm);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .detail {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding-left: 0;
+      margin-top: 0.2rem;
+    }
+
+    .detail + .detail { margin-top: 0.25rem; }
+
+    .detail::before {
+      content: '→ ';
+      color: var(--teal-light);
+      font-weight: 500;
+    }
+
+    .detail.alerte {
+      color: var(--alert);
+      background: var(--alert-bg);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .detail.alerte::before {
+      content: '⚠️ ';
+    }
+
+    .rappel {
+      background: var(--teal-pale);
+      border: 1.5px dashed var(--teal-light);
+      border-radius: 14px;
+      padding: 1rem 1.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .rappel-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--teal);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-block {
+      background: var(--question-bg);
+      border: 1.5px solid var(--question-border);
+      border-radius: 14px;
+      padding: 1rem 1.3rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--brown);
+    }
+
+    .info-block .info-title {
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-block .detail {
+      color: var(--brown);
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>📋 Programme Famille</h1>
+    <p>27 &amp; 28 mai 2026</p>
+  </header>
+
+  <!-- MERCREDI -->
+  <div class="day-block">
+    <div class="day-label">
+      <h2>📅 Mercredi 27 mai</h2>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 1</span>
+          Descendre en ville 🚗
+        </div>
+        <div class="detail">Papa descend avec Tauhiti.</div>
+        <div class="detail">À apporter : fougères, lei 🌺 et le four 🔥</div>
+        <div class="detail alerte">Ne pas apporter les lei qui serviront à être cousus sur les billets de la robe de Kahaia.</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 2</span>
+          Nouvelles de la voiture 📞
+        </div>
+        <div class="detail">Papa arrive chez Kahaia et on appelle le garage ensemble.</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 3</span>
+          <span class="heure">11h00</span>
+          Départ chez Temarama 🚗
+        </div>
+        <div class="detail">Lewis récupère Papa et Teraivetea à l'appartement de Kahaia.</div>
+        <div class="detail">Ils se rendent tous les trois chez Temarama.</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 4</span>
+          Déménagement de Temarama 📦
+        </div>
+        <div class="detail">Lewis et Teraivetea s'occupent du déménagement.</div>
+        <div class="detail">Papa réinstalle le four 🔥</div>
+        <div class="detail">Lewis et Teraivetea ramènent les affaires de Temarama à Tiarei.</div>
+        <div class="detail">Lewis et Teraivetea prennent des matelas à Tiarei et les déposent à l'appartement de Kahaia avec le fourgon. 🛏️</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 5</span>
+          Récupération de la voiture &amp; retour à Tiarei 🚗🔧
+        </div>
+        <div class="detail">Papa récupère la voiture de Kahaia au garage quand elle est prête.</div>
+        <div class="detail">Papa rentre à Tiarei avec la voiture de Kahaia.</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 6</span>
+          Organisation du dodo 🛏️
+        </div>
+        <div class="detail">Kahaia pense à l'organisation du couchage pour la nuit.</div>
+        <div class="detail">Rachel, Iuda et Atanua dorment chez Kahaia dès mercredi soir. 🌙</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 7</span>
+          <span class="heure">16h00 – 20h00</span>
+          Répétitions de Kahaia 🎭
+        </div>
+        <div class="detail">16h00 – 18h00 : Répétition à Toata (Àratoa).</div>
+        <div class="detail">18h00 – 20h00 : Répétition Shell RDV O Tahiti E.</div>
+      </div>
+    </div>
+
+    <div class="rappel">
+      <div class="rappel-title">⚠️ Mercredi soir — Penser aux lei ! 🌺</div>
+      <div class="detail">Les sortir du congélateur et les entreposer dans un tissu sec au frigo toute la nuit.</div>
+      <div class="detail">Le tissu sec va absorber toute l'humidité et l'eau qui se dégage des lei.</div>
+    </div>
+  </div>
+
+  <!-- JEUDI -->
+  <div class="day-block">
+    <div class="day-label">
+      <h2>📅 Jeudi 28 mai</h2>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 1</span>
+          Descendre en ville 🚗
+        </div>
+        <div class="detail">Toute la famille descend de Tiarei en ville avec la voiture de Kahaia.</div>
+        <div class="detail alerte">Ne pas oublier les lei 🌺 qui ont décongélé toute la nuit au frigo !</div>
+        <div class="detail alerte">Maman n'oublie pas l'appareil photo 📷</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 2</span>
+          Préparation de la robe 🧵
+        </div>
+        <div class="detail">Maman coud les lei sur les billets de la robe blanche de Kahaia. 👗</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 3</span>
+          Déjeuner d'anniversaire 🎂
+        </div>
+        <div class="detail">Repas en famille pour l'anniversaire de Terahitiaga. 🥳</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 4</span>
+          <span class="heure">17h00</span>
+          Maquillage 💄
+        </div>
+        <div class="detail">Kahaia a rendez-vous chez O'Make Up.</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 5</span>
+          <span class="heure">18h00</span>
+          Départ vers Toata — Kahaia 🚗🎭
+        </div>
+        <div class="detail">Kahaia part avec une fille de l'école de danse.</div>
+        <div class="detail">Temarama accompagne Kahaia pour l'aider.</div>
+        <div class="detail">Début du spectacle à 18h30. 🎉</div>
+      </div>
+    </div>
+
+    <div class="etape">
+      <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+      <div class="etape-content">
+        <div class="etape-title">
+          <span class="etape-num">Étape 6</span>
+          Transport de la famille à Toata 🚌👨‍👩‍👧‍👦
+        </div>
+        <div class="detail">9 personnes à déplacer en 2 voyages avec la voiture.</div>
+        <div class="detail"><strong>Voyage 1 :</strong> Papa conduit Tera, Iuda, Lewis et Teraivetea à Toata.</div>
+        <div class="detail"><strong>Voyage 2 :</strong> Papa revient chercher Rachel, Maman, Nua et Teavai.</div>
+        <div class="detail">Même organisation pour le retour ! 🔄</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
